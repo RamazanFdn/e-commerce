@@ -1,0 +1,51 @@
+body {
+  margin: 0px;
+  padding: 0px;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.register {
+  width: 200px;
+  height: 100vh;
+  width: 100%;
+  background-image: url(../images/login-background-img.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 0;
+}
+
+.register-form .input {
+  margin-bottom: 5px;
+  background-color: aliceblue;
+  border: none;
+  border-radius: 5px;
+  color: red;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px;
+  margin: 0px;
+}
+.register-buttons {
+  justify-content: space-between;
+}
+.register-buttons .register-btn {
+  background-color: aquamarine;
+  color: green;
+}
+.register-buttons .clear-btn {
+  color: rgb(117, 7, 7);
+  background-color: rgb(197, 74, 74);
+}
