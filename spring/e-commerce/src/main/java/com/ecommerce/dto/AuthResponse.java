@@ -11,5 +11,5 @@ public class AuthResponse {
 
     private String accessToken;
 
-    private RefreshToken refreshToken;
+    private RefreshTokenDto refreshToken;
 }

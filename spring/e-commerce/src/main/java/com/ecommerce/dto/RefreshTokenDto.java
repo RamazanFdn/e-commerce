@@ -3,7 +3,7 @@ package com.ecommerce.dto;
 import lombok.Data;
 
 @Data
-public class RefreshToken {
+public class RefreshTokenDto {
 
     private String refreshToken;
 
