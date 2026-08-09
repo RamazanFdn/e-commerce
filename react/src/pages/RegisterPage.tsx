@@ -1,13 +1,17 @@
 import "../css/RegisterPage.css";
-import { Button, InputAdornment, TextField } from "@mui/material";
-import { FaUserCircle } from "react-icons/fa";
+import { Button, colors, InputAdornment, TextField } from "@mui/material";
+import { FaUserCircle, FaWpforms } from "react-icons/fa";
 import { MdAlternateEmail } from "react-icons/md";
 import { PiPasswordBold, PiPasswordFill } from "react-icons/pi";
+import { AiOutlineClear } from "react-icons/ai";
+
+import { IoLogIn } from "react-icons/io5";
 
 import { BsCalendar2Date } from "react-icons/bs";
 import { useState } from "react";
 
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function RegisterPage() {
   const [username, setUsername] = useState("");
@@ -15,6 +19,8 @@ function RegisterPage() {
   const [birthDate, setBirthdate] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
+  const navigate = useNavigate();
 
   const BASE_URL = "http://localhost:8080/register";
 
@@ -53,7 +59,14 @@ function RegisterPage() {
     }
   }
   return (
-    <div className="register center">
+    <div className="register center flex-column">
+      <h1
+        style={{
+          color: colors.common.white,
+        }}
+      >
+        REGISTER
+      </h1>
       <div>
         <form action="submit">
           <div className="register-form flex-column">
@@ -159,6 +172,17 @@ function RegisterPage() {
           </div>
           <div className="register-buttons flex-row">
             <Button
+              endIcon={
+                <FaWpforms
+                  style={{
+                    fontSize: 18,
+                  }}
+                />
+              }
+              sx={{
+                color: colors.cyan[50],
+                backgroundColor: colors.lime[900],
+              }}
               className="register-btn"
               onClick={() => {
                 register(submitForm());
@@ -166,7 +190,40 @@ function RegisterPage() {
             >
               Register
             </Button>
-            <Button className="clear-btn" onClick={clearForm}>
+            <Button
+              endIcon={
+                <IoLogIn
+                  style={{
+                    fontSize: 18,
+                  }}
+                />
+              }
+              sx={{
+                color: colors.cyan[50],
+                backgroundColor: colors.green[500],
+              }}
+              className="register-btn"
+              onClick={() => {
+                navigate("/login");
+              }}
+            >
+              Log in
+            </Button>
+            <Button
+              endIcon={
+                <AiOutlineClear
+                  style={{
+                    fontSize: 18,
+                  }}
+                />
+              }
+              sx={{
+                color: colors.cyan[50],
+                backgroundColor: colors.red[500],
+              }}
+              className="clear-btn"
+              onClick={clearForm}
+            >
               Clear
             </Button>
           </div>

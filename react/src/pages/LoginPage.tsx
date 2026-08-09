@@ -1,5 +1,94 @@
+import { Button, colors, InputAdornment, TextField } from "@mui/material";
+import { useState } from "react";
+import { FaUserCircle } from "react-icons/fa";
+import "../css/LoginPage.css";
+import { useNavigate } from "react-router-dom";
+import { PiPasswordBold } from "react-icons/pi";
+
 function LoginPage() {
-  return <div>LoginPage</div>;
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  return (
+    <div className="login center flex-column">
+      <h1
+        style={{
+          color: colors.common.white,
+        }}
+      >
+        REGISTER
+      </h1>
+
+      <div className="login-form flex-row center">
+        <TextField
+          className="input"
+          id="username"
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => {
+            setUsername(e.target.value);
+          }}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <FaUserCircle />
+                </InputAdornment>
+              ),
+            },
+          }}
+          variant="standard"
+        />
+        <TextField
+          className="input"
+          id="password"
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+          }}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <PiPasswordBold />
+                </InputAdornment>
+              ),
+            },
+          }}
+          variant="standard"
+        />
+      </div>
+      <div className="center" style={{ marginTop: 7 }}>
+        <Button
+          sx={{
+            color: colors.green[500],
+            backgroundColor: colors.blueGrey[500],
+          }}
+          onClick={() => {
+            navigate("/register");
+          }}
+        >
+          REGISTER
+        </Button>
+        <Button
+          onClick={() => {
+            navigate("/home");
+          }}
+          sx={{
+            color: colors.green[300],
+            backgroundColor: colors.deepOrange[500],
+            marginLeft: "5px",
+          }}
+        >
+          BEGIN SHOPPING
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 export default LoginPage;

@@ -14,9 +14,7 @@ body {
 }
 
 .register {
-  width: 200px;
   height: 100vh;
-  width: 100%;
   background-image: url(../images/login-background-img.png);
   background-repeat: no-repeat;
   background-size: cover;
@@ -41,11 +39,7 @@ body {
 .register-buttons {
   justify-content: space-between;
 }
-.register-buttons .register-btn {
-  background-color: aquamarine;
-  color: green;
-}
-.register-buttons .clear-btn {
-  color: rgb(117, 7, 7);
-  background-color: rgb(197, 74, 74);
+
+.register-form {
+  width: 300px;
 }
