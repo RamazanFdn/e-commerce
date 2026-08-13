@@ -1,17 +1,21 @@
 package com.ecommerce.service.impl;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 
 import org.springframework.beans.BeanUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import com.ecommerce.dto.DtoProduct;
 import com.ecommerce.dto.DtoProductIU;
+import com.ecommerce.enums.ProductCategory;
 import com.ecommerce.model.Product;
 import com.ecommerce.repository.ProductRepository;
 import com.ecommerce.service.IProductService;
+import com.ecommerce.specification.ProductSpecification;
 
 @Service
 public class ProductServiceImpl implements IProductService {
@@ -49,18 +53,25 @@ public class ProductServiceImpl implements IProductService {
     }
 
     @Override
-    public List<DtoProduct> getAllProducts() {
+    public Page<DtoProduct> getAllProducts(String name, String brand, ProductCategory category, BigDecimal minPrice,
+            BigDecimal maxPrice,
+            Pageable pageable) {
 
-        List<DtoProduct> dtoProducts = new ArrayList<>();
+        Specification<Product> specification = ProductSpecification.filterProducts(
+                name,
+                brand,
+                category,
+                minPrice,
+                maxPrice);
+        Page<Product> productPage = productRepository.findAll(specification, pageable);
 
-        List<Product> productList = productRepository.findAll();
-        for (Product product : productList) {
+        Page<DtoProduct> dtoProductPage = productPage.map(product -> {
             DtoProduct dtoProduct = new DtoProduct();
             BeanUtils.copyProperties(product, dtoProduct);
-            dtoProducts.add(dtoProduct);
-        }
+            return dtoProduct;
+        });
 
-        return dtoProducts;
+        return dtoProductPage;
     }
 
     @Override
