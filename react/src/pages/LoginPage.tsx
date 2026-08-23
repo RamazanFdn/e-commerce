@@ -4,11 +4,38 @@ import { FaUserCircle } from "react-icons/fa";
 import "../css/LoginPage.css";
 import { useNavigate } from "react-router-dom";
 import { PiPasswordBold } from "react-icons/pi";
+import axios from "axios";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+
+  const BASE_URL = "http://localhost:8080/authenticate";
+
+  interface AuthRequest {
+    username: String;
+    password: String;
+  }
+
+  async function authenticate(reqbody: AuthRequest) {
+    try {
+      const response = await axios.post(BASE_URL, reqbody);
+
+      if (response.status == 200) {
+        navigate("/home");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  function submitForm(): AuthRequest {
+    return {
+      username,
+      password,
+    };
+  }
 
   return (
     <div className="login center flex-column">
@@ -76,7 +103,7 @@ function LoginPage() {
         </Button>
         <Button
           onClick={() => {
-            navigate("/home");
+            authenticate(submitForm());
           }}
           sx={{
             color: colors.green[300],

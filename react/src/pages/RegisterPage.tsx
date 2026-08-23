@@ -50,10 +50,10 @@ function RegisterPage() {
 
   async function register(reqbody: RegisterRequest) {
     try {
-      console.log(reqbody);
       const response = await axios.post(BASE_URL, reqbody);
 
-      console.log(response.data);
+      if (response.status == 200) {
+      }
     } catch (error) {
       console.error(error);
     }

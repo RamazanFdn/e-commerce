@@ -4,7 +4,7 @@ import { Button, colors } from "@mui/material";
 function WelcomePage() {
   const navigate = useNavigate();
   return (
-    <div className="welcome">
+    <div className="welcome flex-column">
       <div>
         <h1 style={{ margin: 0 }} className="flex-center">
           WELCOME

@@ -1,0 +1,15 @@
+.products-container {
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 25px;
+  margin-left: 30px;
+  margin-right: 30px;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  backdrop-filter: blur(3px);
+  border-radius: 10px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border: 1px solid rgba(172, 43, 43, 0.25);
+}
