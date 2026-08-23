@@ -21,6 +21,7 @@ public class SecurityConfig {
     private final String REGISTER = "/register";
     private final String AUTHENTICATE = "/authenticate";
     private final String REFRESH_TOKEN = "/refresh-token";
+    private final String PRODUCTS = "/rest/api/product/list";
 
     SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
@@ -32,7 +33,8 @@ public class SecurityConfig {
 
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(REGISTER, AUTHENTICATE, REFRESH_TOKEN)
+                        .requestMatchers(REGISTER, AUTHENTICATE, REFRESH_TOKEN,
+                                PRODUCTS)
                         .permitAll()
                         .anyRequest()
                         .authenticated())
